@@ -1,14 +1,5 @@
-/target
-duck_out
-duck_out.exe
-.DS_Store
-duck_gen*.go
-*.duck.go
-*duck*.go
-.duck/
-.dargo
-dargo.toml
-tests/dargo
-tests/dargo.exe
-cleanup_expected.txt
-cleanup_result.txt
+target/
+node_modules/
+*.vsix
+# What examples/pond.duck saves.
+/pond.json
