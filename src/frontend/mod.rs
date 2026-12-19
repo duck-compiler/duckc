@@ -1,0 +1,6 @@
+//! Lexer, parser and formatter. The grammar is described in docs/grammar.md.
+//! Nothing here reads files.
+
+pub mod lexer;
+pub mod raw_block;
+pub mod token;

@@ -15,4 +15,5 @@ macro_rules! bug {
 #[macro_use]
 pub mod collections;
 pub mod diagnostics;
+pub mod frontend;
 pub mod source;
