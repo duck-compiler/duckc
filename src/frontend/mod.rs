@@ -3,6 +3,7 @@
 
 pub mod ast;
 pub mod lexer;
+pub mod parser;
 pub mod raw_block;
 pub(crate) mod source_tree;
 pub mod token;
