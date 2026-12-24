@@ -1,18 +1,41 @@
-[workspace]
-members = [".", "tests/test_runner", "macros"]
-
 [package]
-name = "dargo"
+name = "duck"
+description = "The Duck compiler, its build tool dargo and its language server"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+repository = "https://github.com/duck-compiler/duckc"
 
-[dependencies]
-duckc-macros = { path = "macros" }
-serde = { version = "1.0.219", features = ["derive"] }
-serde_json = "1.0"
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+# `pub` only for what `dargo` and the tests use; everything else says `pub(crate)` or less (docs/coding-guidelines.md).
+unreachable_pub = "warn"
 
-[profile.release]
-debug = false
+[lints.rustdoc]
+# The documentation is for working on the compiler and is built with `--document-private-items`, so module docs may link to
+# private modules.
+private_intra_doc_links = "allow"
+
+[lints.clippy]
+# Enforces the naming rule from docs/coding-guidelines.md (threshold in clippy.toml).
+min_ident_chars = "warn"
+# panic/unwrap/expect are reserved for compiler bugs; use `bug!` so the intent is explicit.
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+
+# The tests run the whole compiler thousands of times; this makes them five times as fast and
+# does not slow down builds after a change.
+[profile.dev]
+opt-level = 1
+
+# Distribution builds only; day-to-day builds and tests stay fast without LTO.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
 strip = true
-split-debuginfo = "off"
-lto = true

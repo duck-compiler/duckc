@@ -1,5 +1,3 @@
-[net]
-git-fetch-with-cli = true
-
-[target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "link-arg=/DEBUG:NONE", "-C", "link-arg=/STACK:8388608"]
+[alias]
+# Builds and runs the programs in tests/run, projects and the Go tests of the runtime.
+e2e = "test --quiet --test e2e --"
